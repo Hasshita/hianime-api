@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: hianime-api
+    env: bun
+    buildCommand: bun install
+    startCommand: bun start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: ORIGIN
+        value: "*"
+      - key: BASE_URL
+        value: "https://hianime-api.onrender.com"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      - key: RATE_LIMIT_LIMIT
+        value: "100"
+    healthCheckPath: /ping
+    autoDeploy: true
+    plan: starter
+    buildFilter:
+      paths:
+        - src/**
+        - index.js
+        - package.json
+        - bun.lock 
